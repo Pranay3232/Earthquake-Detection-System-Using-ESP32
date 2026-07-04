@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -48, "left": -4.76, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 71.02, "left": -132.08, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": 188.8,
+      "left": -128.8,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-led", "id": "led1", "top": 15.6, "left": 359, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 165.6,
+      "left": 251.4,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "imu1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "imu1:GND", "esp:GND.1", "black", [ "v-38.4", "h48.08", "v67.2" ] ],
+    [ "imu1:SDA", "esp:21", "green", [ "v-144", "h220.88", "v96" ] ],
+    [ "imu1:SCL", "esp:22", "green", [ "v-134.4", "h192.08", "v57.6" ] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h-38.4", "v-326.4", "h307.2", "v86.4" ] ],
+    [ "lcd1:VCC", "esp:5V", "red", [ "h-19.2", "v-76.7" ] ],
+    [ "lcd1:SDA", "esp:21", "green", [ "h-38.4", "v134.6", "h355.2", "v-345.6" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h-19.2", "v105.9", "h268.8", "v-355.2" ] ],
+    [ "led1:A", "esp:2", "green", [ "v0" ] ],
+    [ "bz1:2", "esp:15", "green", [ "v19.2", "h-58", "v-144" ] ],
+    [ "bz1:1", "esp:GND.3", "green", [ "h-38.4", "v-211.2" ] ],
+    [ "led1:C", "esp:GND.3", "green", [ "v19.2", "h-278" ] ]
+  ],
+  "dependencies": {}
+}
